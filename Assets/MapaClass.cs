@@ -1,10 +1,12 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class MapaClass : MonoBehaviour
 {
     public GameObject flagLevel1, flagLevel2,
     flagLevel3, flagLevel4;
+    public TextMeshProUGUI textLevelName;
     public AudioClip efectoDesplazamientoMapa;
     public AudioClip efectoEntrarNivel;
     AudioSource audioSource;
@@ -173,6 +175,22 @@ public class MapaClass : MonoBehaviour
             {
                 animator.SetTrigger("enter");
             }
+        }
+
+        switch (level_select)
+        {
+            case 1:
+                textLevelName.text = "Llanura nivel";
+            break;
+            case 2:
+                textLevelName.text = "chidomundo";
+            break;
+            case 3:
+                textLevelName.text = "fuegimundo";
+            break;
+            case 4:
+                textLevelName.text = "yelimundo";
+            break;
         }
     }
 

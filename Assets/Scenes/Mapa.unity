@@ -466,6 +466,7 @@ MonoBehaviour:
   flagLevel2: {fileID: 663331978}
   flagLevel3: {fileID: 1481531192}
   flagLevel4: {fileID: 1595220313}
+  textLevelName: {fileID: 994167745}
   efectoDesplazamientoMapa: {fileID: 8300000, guid: f8b0d2a400d6d46f58369dbe0fe661ee, type: 3}
   efectoEntrarNivel: {fileID: 8300000, guid: f29fbb11d7d154623a64661aca50528c, type: 3}
 --- !u!1 &663331978
@@ -3606,7 +3607,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 185}
+  m_AnchoredPosition: {x: 0, y: -177}
   m_SizeDelta: {x: 200, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &994167745
@@ -3695,7 +3696,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -58.460655, y: 0, z: -31.887589, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
