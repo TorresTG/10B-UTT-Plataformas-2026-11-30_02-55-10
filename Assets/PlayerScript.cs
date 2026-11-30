@@ -286,51 +286,54 @@ public class PlayerScript : MonoBehaviour
             }
             else
             {
-                animator.SetTrigger("delete");
-                audioSource.PlayOneShot(efectoMuerteDeJugador);
+                recibirDano();
             }
         }
 
         if (collision.gameObject.tag == "Limite"
         || collision.gameObject.tag == "Spikehead")
         {
-            animator.SetTrigger("delete");
-            audioSource.PlayOneShot(efectoMuerteDeJugador);
+            recibirDano();
         }
 
         if (collision.gameObject.tag == "Fire")
         {
-            if (vidas > 1)
+            recibirDano();
+        }
+    }
+
+    void recibirDano()
+    {
+        if (vidas > 1)
+        {
+            vidas--;
+
+            if (vidas == 2)
+                corazon3.SetActive(false);
+            else if (vidas == 1)
+                corazon2.SetActive(false);
+
+            control = false;
+            hit = true;
+
+            animator.SetInteger("estado", 5);
+            audioSource.PlayOneShot(ejectoRecibirDano);
+
+            if (sprite.flipX)
             {
-                vidas--;
-
-                if (vidas == 2)
-                    corazon3.SetActive(false);
-                else if (vidas == 1)
-                    corazon2.SetActive(false);
-
-                control = false;
-                hit = true;
-
-                animator.SetInteger("estado", 5);
-                audioSource.PlayOneShot(ejectoRecibirDano);
-
-                if (sprite.flipX)
-                {
-                    rigidbody.linearVelocity = 
-                    new Vector2(10f, 4f);
-                }
-                else
-                {
-                    rigidbody.linearVelocity = 
-                    new Vector2(-10f, 4f);
-                }
+                rigidbody.linearVelocity = 
+                new Vector2(10f, 4f);
             }
             else
             {
-                animator.SetTrigger("delete");
-                audioSource.PlayOneShot(efectoMuerteDeJugador);
+                rigidbody.linearVelocity = 
+                new Vector2(-10f, 4f);
             }
+        }
+        else
+        {
+            animator.SetTrigger("delete");
+            audioSource.PlayOneShot(efectoMuerteDeJugador);
         }
     }
 
