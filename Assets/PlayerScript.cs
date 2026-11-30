@@ -19,6 +19,7 @@ public class PlayerScript : MonoBehaviour
     public AudioClip ejectoRecibirDano;
     public AudioClip efectoRecogerFruta;
     public AudioClip efectoMuerteDeJugador;
+    public AudioClip llegarABanderaMeta;
     AudioSource audioSource;
     Animator animator;
     bool double_jump;
@@ -180,6 +181,9 @@ public class PlayerScript : MonoBehaviour
             collision.gameObject.GetComponent<Animator>()
             .SetTrigger("metaend");
             Camera.main.GetComponent<AudioSource>().Stop();
+            GameObject sonido = new GameObject("SonidoLlegarMeta");
+            DontDestroyOnLoad(sonido);
+            sonido.AddComponent<AudioSource>().PlayOneShot(llegarABanderaMeta);
         }
 
         if (collision.gameObject.tag == "Apple")

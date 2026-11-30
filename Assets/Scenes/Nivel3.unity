@@ -4977,6 +4977,7 @@ MonoBehaviour:
   ejectoRecibirDano: {fileID: 8300000, guid: d28b800e4d55e4e77b801a34c1472ac7, type: 3}
   efectoRecogerFruta: {fileID: 8300000, guid: 07ee9f5a9b21647b187fd0b6229ae689, type: 3}
   efectoMuerteDeJugador: {fileID: 8300000, guid: 07465f1b0ee9e40f7bab8c922aaa5a52, type: 3}
+  llegarABanderaMeta: {fileID: 8300000, guid: 62c60d7d178f94407abe31e55472c317, type: 3}
   textManzanas: {fileID: 549778919}
   textTimer: {fileID: 1857199182}
   layerMask:
