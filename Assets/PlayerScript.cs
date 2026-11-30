@@ -7,6 +7,7 @@ public class PlayerScript : MonoBehaviour
     public TextMeshProUGUI textManzanas;
     public TextMeshProUGUI textPinas;
     public TextMeshProUGUI textTimer;
+    public TextMeshProUGUI textVidas;
     public GameObject corazon1, corazon2, corazon3;
     int vidas;
     float timer;
@@ -47,6 +48,7 @@ public class PlayerScript : MonoBehaviour
         num_manzanas = 0;
         num_pinas = 0;
         vidas = 3;
+        textVidas.SetText("" + PlayerPrefs.GetInt("vidas_jugador", 5));
 
         timer = Time.time;
         level_timer = 100;
@@ -192,16 +194,38 @@ public class PlayerScript : MonoBehaviour
         if (collision.gameObject.tag == "Apple")
         {
             num_manzanas++;
-            textManzanas.SetText("" + num_manzanas);
             audioSource.PlayOneShot(efectoRecogerFruta);
+
+            if (num_manzanas >= 5)
+            {
+                num_manzanas = 0;
+                PlayerPrefs.SetInt("vidas_jugador", PlayerPrefs.GetInt("vidas_jugador", 5) + 1);
+                textVidas.SetText("" + PlayerPrefs.GetInt("vidas_jugador"));
+            }
+
+            textManzanas.SetText("" + num_manzanas);
             Destroy(collision.gameObject);
         }
 
         if (collision.gameObject.tag == "pina")
         {
             num_pinas++;
-            textPinas.SetText("" + num_pinas);
             audioSource.PlayOneShot(efectoRecogerFruta);
+
+            if (num_pinas >= 5)
+            {
+                num_pinas = 0;
+
+                if (vidas < 3)
+                {
+                    vidas++;
+                    if (vidas == 2)
+                        corazon2.SetActive(true);
+                    else if (vidas == 3)
+                        corazon3.SetActive(true);
+                }
+            }
+
             Destroy(collision.gameObject);
         }
 
@@ -328,6 +352,19 @@ public class PlayerScript : MonoBehaviour
 
     public void gotoDesapperearing()
     {
+        int vidas_totales = PlayerPrefs.GetInt("vidas_jugador", 5);
+        vidas_totales--;
+
+        if (vidas_totales <= 0)
+        {
+            PlayerPrefs.SetInt("vidas_jugador", 5);
+            SceneManager.LoadScene(0);
+            return;
+        }
+
+        PlayerPrefs.SetInt("vidas_jugador", vidas_totales);
+        textVidas.SetText("" + vidas_totales);
+
         int level_select = PlayerPrefs.GetInt("level_select");
         switch(level_select)
         {

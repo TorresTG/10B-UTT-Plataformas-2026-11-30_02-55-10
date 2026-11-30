@@ -13828,6 +13828,7 @@ MonoBehaviour:
   textManzanas: {fileID: 549778919}
   textPinas: {fileID: 2137118604}
   textTimer: {fileID: 1857199182}
+  textVidas: {fileID: 2137118604}
   corazon1: {fileID: 555000001}
   corazon2: {fileID: 949953743}
   corazon3: {fileID: 259534305}
@@ -196545,7 +196546,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: X0
+  m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
   m_sharedMaterial: {fileID: 2140032, guid: dc36b3fdc14f47ebb36fd484a67e268a, type: 2}
