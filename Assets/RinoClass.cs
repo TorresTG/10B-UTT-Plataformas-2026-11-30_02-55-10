@@ -4,6 +4,7 @@ public class RinoClass : MonoBehaviour
 {
     Rigidbody2D rigidbody;
     SpriteRenderer sprite;
+    public AudioClip efectoEnemigoMuerte;
     int par_impar;
     float time_move;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -39,6 +40,9 @@ public class RinoClass : MonoBehaviour
 
     public void gotoEnd()
     {
+        GameObject sonido = new GameObject("SonidoEnemigoMuerte");
+        DontDestroyOnLoad(sonido);
+        sonido.AddComponent<AudioSource>().PlayOneShot(efectoEnemigoMuerte);
         Destroy(gameObject);
     }
 }

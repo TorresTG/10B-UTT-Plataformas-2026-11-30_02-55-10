@@ -623,6 +623,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43e18fa9a0e7b45c79f90ae4dedd0fd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RinoClass
+  efectoEnemigoMuerte: {fileID: 8300000, guid: 9145aceb4f2494d9ebae572a33422a17, type: 3}
 --- !u!1 &104243931
 GameObject:
   m_ObjectHideFlags: 0
