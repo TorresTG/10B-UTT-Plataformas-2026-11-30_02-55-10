@@ -179,6 +179,7 @@ public class PlayerScript : MonoBehaviour
             control = false;
             collision.gameObject.GetComponent<Animator>()
             .SetTrigger("metaend");
+            Camera.main.GetComponent<AudioSource>().Stop();
         }
 
         if (collision.gameObject.tag == "Apple")
