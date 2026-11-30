@@ -5484,6 +5484,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ef22bfadeb37f4ab8aa13d6b9c7f0a90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerScript
+  corazon1: {fileID: 555000001}
+  corazon2: {fileID: 949953743}
+  corazon3: {fileID: 259534305}
   textManzanas: {fileID: 549778919}
   textPinas: {fileID: 0}
   textTimer: {fileID: 1857199182}

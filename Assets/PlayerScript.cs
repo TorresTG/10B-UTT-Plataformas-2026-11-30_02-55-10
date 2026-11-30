@@ -7,6 +7,8 @@ public class PlayerScript : MonoBehaviour
     public TextMeshProUGUI textManzanas;
     public TextMeshProUGUI textPinas;
     public TextMeshProUGUI textTimer;
+    public GameObject corazon1, corazon2, corazon3;
+    int vidas;
     float timer;
     int level_timer;
     int num_manzanas;
@@ -44,6 +46,7 @@ public class PlayerScript : MonoBehaviour
         water = false;
         num_manzanas = 0;
         num_pinas = 0;
+        vidas = 3;
 
         timer = Time.time;
         level_timer = 100;
@@ -273,21 +276,36 @@ public class PlayerScript : MonoBehaviour
 
         if (collision.gameObject.tag == "Fire")
         {
-            control = false;
-            hit = true;
-
-            animator.SetInteger("estado", 5);
-            audioSource.PlayOneShot(ejectoRecibirDano);
-
-            if (sprite.flipX)
+            if (vidas > 1)
             {
-                rigidbody.linearVelocity = 
-                new Vector2(10f, 4f);
+                vidas--;
+
+                if (vidas == 2)
+                    corazon3.SetActive(false);
+                else if (vidas == 1)
+                    corazon2.SetActive(false);
+
+                control = false;
+                hit = true;
+
+                animator.SetInteger("estado", 5);
+                audioSource.PlayOneShot(ejectoRecibirDano);
+
+                if (sprite.flipX)
+                {
+                    rigidbody.linearVelocity = 
+                    new Vector2(10f, 4f);
+                }
+                else
+                {
+                    rigidbody.linearVelocity = 
+                    new Vector2(-10f, 4f);
+                }
             }
             else
             {
-                rigidbody.linearVelocity = 
-                new Vector2(-10f, 4f);
+                animator.SetTrigger("delete");
+                audioSource.PlayOneShot(efectoMuerteDeJugador);
             }
         }
     }
