@@ -15,6 +15,11 @@ public class PlayerScript : MonoBehaviour
     Rigidbody2D rigidbody;
     BoxCollider2D boxCollider;
     public LayerMask layerMask;
+    public AudioClip efectoJugadorSalto;
+    public AudioClip ejectoRecibirDano;
+    public AudioClip efectoRecogerFruta;
+    public AudioClip efectoMuerteDeJugador;
+    AudioSource audioSource;
     Animator animator;
     bool double_jump;
     bool hit;
@@ -28,6 +33,9 @@ public class PlayerScript : MonoBehaviour
         rigidbody = GetComponent<Rigidbody2D>();
         boxCollider = GetComponent<BoxCollider2D>();
         animator = GetComponent<Animator>();
+
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
 
         double_jump = false;
         hit = false;
@@ -113,16 +121,19 @@ public class PlayerScript : MonoBehaviour
             {
                 double_jump = true;
                 rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x, 4);    
+                audioSource.PlayOneShot(efectoJugadorSalto);
             }
             else if (isGrounded())
             {
                 double_jump = true;
                 rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x , 15f);  
+                audioSource.PlayOneShot(efectoJugadorSalto);
             }
             else if (double_jump)
             {
                 double_jump = false;
                 rigidbody.linearVelocity = new Vector2(rigidbody.linearVelocity.x , 15f);     
+                audioSource.PlayOneShot(efectoJugadorSalto);
             }
         }
         }
@@ -174,6 +185,7 @@ public class PlayerScript : MonoBehaviour
         {
             num_manzanas++;
             textManzanas.SetText("" + num_manzanas);
+            audioSource.PlayOneShot(efectoRecogerFruta);
             Destroy(collision.gameObject);
         }
 
@@ -181,6 +193,7 @@ public class PlayerScript : MonoBehaviour
         {
             num_pinas++;
             textPinas.SetText("" + num_pinas);
+            audioSource.PlayOneShot(efectoRecogerFruta);
             Destroy(collision.gameObject);
         }
 
@@ -242,6 +255,7 @@ public class PlayerScript : MonoBehaviour
             else
             {
                 animator.SetTrigger("delete");
+                audioSource.PlayOneShot(efectoMuerteDeJugador);
             }
         }
 
@@ -249,6 +263,7 @@ public class PlayerScript : MonoBehaviour
         || collision.gameObject.tag == "Spikehead")
         {
             animator.SetTrigger("delete");
+            audioSource.PlayOneShot(efectoMuerteDeJugador);
         }
 
         if (collision.gameObject.tag == "Fire")
@@ -257,6 +272,7 @@ public class PlayerScript : MonoBehaviour
             hit = true;
 
             animator.SetInteger("estado", 5);
+            audioSource.PlayOneShot(ejectoRecibirDano);
 
             if (sprite.flipX)
             {
