@@ -17290,8 +17290,8 @@ GameObject:
   - component: {fileID: 1534508550}
   - component: {fileID: 1534508549}
   m_Layer: 0
-  m_Name: Pollo
-  m_TagString: Pollo
+  m_Name: Chicken
+  m_TagString: Chicken
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
