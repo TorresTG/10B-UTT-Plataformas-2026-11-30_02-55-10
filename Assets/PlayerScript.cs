@@ -362,7 +362,7 @@ public class PlayerScript : MonoBehaviour
         if (vidas_totales <= 0)
         {
             PlayerPrefs.SetInt("vidas_jugador", 5);
-            SceneManager.LoadScene(0);
+            SceneManager.LoadScene(6);
             return;
         }
 

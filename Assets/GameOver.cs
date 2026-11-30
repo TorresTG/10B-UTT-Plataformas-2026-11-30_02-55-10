@@ -1,16 +1,24 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class GameOver : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public AudioClip efectoGameOver;
+
     void Start()
     {
-        
+        AudioSource audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
+        audioSource.PlayOneShot(efectoGameOver);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void botonContinuar()
     {
-        
+        SceneManager.LoadScene(0);
+    }
+
+    public void botonTitulo()
+    {
+        SceneManager.LoadScene(1);
     }
 }
