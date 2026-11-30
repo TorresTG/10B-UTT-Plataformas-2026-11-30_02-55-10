@@ -466,6 +466,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ccb39176333034a9896bad5758dd06c6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapaClass
+  efectoDesplazamientoMapa: {fileID: 8300000, guid: f8b0d2a400d6d46f58369dbe0fe661ee, type: 3}
   flagLevel1: {fileID: 29668083}
   flagLevel2: {fileID: 663331978}
   flagLevel3: {fileID: 1481531192}

@@ -5,6 +5,8 @@ public class MapaClass : MonoBehaviour
 {
     public GameObject flagLevel1, flagLevel2,
     flagLevel3, flagLevel4;
+    public AudioClip efectoDesplazamientoMapa;
+    AudioSource audioSource;
     int current_progress;
     int level_select;
     Animator animator;
@@ -12,6 +14,9 @@ public class MapaClass : MonoBehaviour
     void Start()
     {
         animator = GetComponent<Animator>();
+
+        audioSource = gameObject.AddComponent<AudioSource>();
+        audioSource.playOnAwake = false;
 
         current_progress = PlayerPrefs.GetInt("current_progress");
 
@@ -89,6 +94,7 @@ public class MapaClass : MonoBehaviour
                 level_select = 2;
 
                 transform.position = new Vector2(-2.5f, 1.8f);
+                audioSource.PlayOneShot(efectoDesplazamientoMapa);
             }
 
             if (Input.GetKeyDown(KeyCode.Return))
@@ -104,6 +110,7 @@ public class MapaClass : MonoBehaviour
                 level_select = 1;
 
                 transform.position = new Vector2(-5.5f, 1.8f);
+                audioSource.PlayOneShot(efectoDesplazamientoMapa);
             }
 
             if (Input.GetKeyDown(KeyCode.RightArrow)
@@ -112,6 +119,7 @@ public class MapaClass : MonoBehaviour
                 level_select = 3;
 
                 transform.position = new Vector2(0.5f, 1.8f);
+                audioSource.PlayOneShot(efectoDesplazamientoMapa);
             }
 
             if (Input.GetKeyDown(KeyCode.Return))
@@ -127,6 +135,7 @@ public class MapaClass : MonoBehaviour
                 level_select = 2;
 
                 transform.position = new Vector2(-2.5f, 1.8f);
+                audioSource.PlayOneShot(efectoDesplazamientoMapa);
             }
 
             if (Input.GetKeyDown(KeyCode.RightArrow)
@@ -135,6 +144,7 @@ public class MapaClass : MonoBehaviour
                 level_select = 4;
 
                 transform.position = new Vector2(3.5f, 1.8f);
+                audioSource.PlayOneShot(efectoDesplazamientoMapa);
             }
 
             if (Input.GetKeyDown(KeyCode.Return))
@@ -150,6 +160,7 @@ public class MapaClass : MonoBehaviour
                 level_select = 3;
 
                 transform.position = new Vector2(0.5f, 1.8f);
+                audioSource.PlayOneShot(efectoDesplazamientoMapa);
             }
 
             if (Input.GetKeyDown(KeyCode.RightArrow))
