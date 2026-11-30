@@ -290,13 +290,14 @@ public class PlayerScript : MonoBehaviour
             }
         }
 
-        if (collision.gameObject.tag == "Limite"
-        || collision.gameObject.tag == "Spikehead")
+        if (collision.gameObject.tag == "Limite")
         {
-            recibirDano();
+            animator.SetTrigger("delete");
+            audioSource.PlayOneShot(efectoMuerteDeJugador);
         }
 
-        if (collision.gameObject.tag == "Fire")
+        if (collision.gameObject.tag == "Fire" 
+        || collision.gameObject.tag == "Spikehead")
         {
             recibirDano();
         }
