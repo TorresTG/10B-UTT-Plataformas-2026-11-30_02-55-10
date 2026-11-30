@@ -20,9 +20,9 @@ public class ChickenClass : MonoBehaviour
     {
         if (sprite.isVisible)
         {
-            rigidbody.linearVelocity = new Vector2(-10, 0);
-            sprite.flipX = false;
+            rigidbody.linearVelocity = new Vector2(-10, rigidbody.linearVelocity.y);
         }
+
     }
 
     public void gotoEnd()
