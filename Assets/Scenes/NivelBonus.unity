@@ -2441,7 +2441,9 @@ RectTransform:
   - {fileID: 549778918}
   - {fileID: 1857199181}
   - {fileID: 470435729}
-  - {fileID: 555000001}
+  - {fileID: 555000002}
+  - {fileID: 949953744}
+  - {fileID: 259534306}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
