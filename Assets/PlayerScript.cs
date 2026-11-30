@@ -290,6 +290,21 @@ public class PlayerScript : MonoBehaviour
             }
         }
 
+        if (collision.gameObject.tag == "Chicken")
+        {
+            if (!isGrounded())
+            {
+                collision.gameObject.GetComponent<Animator>().
+                SetTrigger("chickenend");
+                rigidbody.linearVelocity = 
+                new Vector2(rigidbody.linearVelocity.x, 15);
+            }
+            else
+            {
+                recibirDano();
+            }
+        }
+
         if (collision.gameObject.tag == "Limite")
         {
             animator.SetTrigger("delete");
