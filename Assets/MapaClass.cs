@@ -6,6 +6,7 @@ public class MapaClass : MonoBehaviour
     public GameObject flagLevel1, flagLevel2,
     flagLevel3, flagLevel4;
     public AudioClip efectoDesplazamientoMapa;
+    public AudioClip efectoEntrarNivel;
     AudioSource audioSource;
     int current_progress;
     int level_select;
@@ -177,6 +178,10 @@ public class MapaClass : MonoBehaviour
 
     public void enterLevel()
     {
+        GameObject sonido = new GameObject();
+        DontDestroyOnLoad(sonido);
+        sonido.AddComponent<AudioSource>().PlayOneShot(efectoEntrarNivel);
+
         switch(level_select)
         {
             case 1:

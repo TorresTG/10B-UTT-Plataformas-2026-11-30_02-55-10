@@ -467,6 +467,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapaClass
   efectoDesplazamientoMapa: {fileID: 8300000, guid: f8b0d2a400d6d46f58369dbe0fe661ee, type: 3}
+  efectoEntrarNivel: {fileID: 8300000, guid: f29fbb11d7d154623a64661aca50528c, type: 3}
   flagLevel1: {fileID: 29668083}
   flagLevel2: {fileID: 663331978}
   flagLevel3: {fileID: 1481531192}
