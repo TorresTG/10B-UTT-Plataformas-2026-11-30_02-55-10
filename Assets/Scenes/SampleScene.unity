@@ -9767,7 +9767,7 @@ GameObject:
   - component: {fileID: 470435731}
   - component: {fileID: 470435730}
   m_Layer: 5
-  m_Name: Image
+  m_Name: ImagenApple
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17891,7 +17891,7 @@ GameObject:
   - component: {fileID: 1889777820}
   - component: {fileID: 1889777819}
   m_Layer: 5
-  m_Name: Image (1)
+  m_Name: ImagenVida
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -196500,7 +196500,7 @@ GameObject:
   - component: {fileID: 2137118605}
   - component: {fileID: 2137118604}
   m_Layer: 5
-  m_Name: Text Pinas
+  m_Name: Text Vidas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
