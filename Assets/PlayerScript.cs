@@ -51,7 +51,7 @@ public class PlayerScript : MonoBehaviour
         textVidas.SetText("" + PlayerPrefs.GetInt("vidas_jugador", 5));
 
         timer = Time.time;
-        level_timer = 100;
+        level_timer = 250;
         textTimer.SetText("" + level_timer);
     }
 
