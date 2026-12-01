@@ -25,6 +25,12 @@ public class MetaClass : MonoBehaviour
             PlayerPrefs.SetInt("current_progress", 4);
         }
 
+        if (level_select == 1)
+        {
+            SceneManager.LoadScene(7);
+            return;
+        }
+
         SceneManager.LoadScene(1);
     }
 
