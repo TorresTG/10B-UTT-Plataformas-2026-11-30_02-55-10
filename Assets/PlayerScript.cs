@@ -29,6 +29,7 @@ public class PlayerScript : MonoBehaviour
     bool hit;
     bool control;
     bool water;
+    bool desparentar;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -58,6 +59,12 @@ public class PlayerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (desparentar)
+        {
+            transform.SetParent(null);
+            desparentar = false;
+        }
+
         //Timer
         if (Time.time > timer)
         {
@@ -363,9 +370,10 @@ public class PlayerScript : MonoBehaviour
 
     void OnCollisionExit2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == "Plataforma")
+        if (collision.gameObject.tag == "Plataforma"
+        && transform.parent == collision.gameObject.transform)
         {
-            transform.SetParent(null);
+            desparentar = true;
         }
     }
 
