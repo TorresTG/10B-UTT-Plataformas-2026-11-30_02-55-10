@@ -53,6 +53,12 @@ public class PlayerScript : MonoBehaviour
 
         timer = Time.time;
         level_timer = 250;
+
+        if (SceneManager.GetActiveScene().name == "NivelBonus")
+        {
+            level_timer = 20;
+        }
+
         textTimer.SetText("" + level_timer);
     }
 
@@ -73,6 +79,12 @@ public class PlayerScript : MonoBehaviour
 
             if (level_timer == 0)
             {
+                if (SceneManager.GetActiveScene().name == "NivelBonus")
+                {
+                    SceneManager.LoadScene(1);
+                    return;
+                }
+
                 int level_select = PlayerPrefs.GetInt("level_select");
                 switch(level_select)
                 {
